@@ -1,7 +1,13 @@
+import os
+from pathlib import Path
+
 import pandas as pd
 import re
 import database
 from datetime import date
+
+DATABASE_PATH = Path(os.environ["DATABASE_PATH"])
+DATA_DIR = DATABASE_PATH.parent     
 
 def set_tech_qual(tech_qual_str):
     if 'гып' in tech_qual_str or 'гуп' in tech_qual_str:
@@ -104,6 +110,7 @@ def read_cometitors():
     database.split_on_four()
 
 def read_categories():
+    print(DATA_DIR)
     datatype = {
         'name': str,
         'gender': str,
@@ -113,29 +120,32 @@ def read_categories():
         'weight_to': float,
         'age_from': int,
         'age_to': int,
-        'type': str
+        'type': str,
+        'split': str
     }
     df_m = pd.read_excel(
-        'tuly_categories.xlsx',
+        DATA_DIR/'tuly_categories.xlsx',
         engine='openpyxl',
         dtype=datatype
     )
     df_t = pd.read_excel(
-        'matsogi_categories.xlsx',
+        DATA_DIR/'matsogi_categories.xlsx',
         engine='openpyxl',
         dtype=datatype
     )
     df_v = pd.read_excel(
-        'virek_categories.xlsx',
+        DATA_DIR/'virek_categories.xlsx',
         engine='openpyxl',
         dtype=datatype
     )
     df_k = pd.read_excel(
-        'kekpa_categories.xlsx',
+        DATA_DIR/'kekpa_categories.xlsx',
         engine='openpyxl',
         dtype=datatype
     )
+    print(df_v)
     df = pd.concat([df_m, df_t, df_v, df_k], ignore_index=True)
+    print(df)
     for index, row in df.iterrows():
         name = row['name']
         gender = 'w' if 'female' in row['gender'] else 'm'
@@ -146,10 +156,12 @@ def read_categories():
         age_from = row['age_from']
         age_to = row['age_to']
         type = row['type']
+        split = 0 if "-" in row['split'] else 1
 
+        print('st adding')
         database.add_category(
             name, gender, belt_from, belt_to,
-            weight_from, weight_to, age_from, age_to, type
+            weight_from, weight_to, age_from, age_to, type, split
         )
 
 def read_judges(file):

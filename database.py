@@ -9,8 +9,8 @@ import excel_filles
 
 from werkzeug.security import generate_password_hash
 
-# database_path = os.environ["DATABASE_PATH"]
-database_path = "database.db"
+database_path = os.environ["DATABASE_PATH"]
+# database_path = "data/database.db"
 
 def start_tournament(name, year, month, day):
     create_tables()
@@ -52,7 +52,8 @@ def create_tables():
           "Type varchar(255),"
           "DoYangID INT,"
           "IndexNumber INT, "
-          "IsFinished"
+          "IsFinished INT,"
+          "Split INT"
         ")"
     )
     cursor.execute(
@@ -136,16 +137,16 @@ def add_doyang(name):
 
 def add_category(
             name, gender, belt_from, belt_to,
-            weight_from, weight_to, age_from, age_to, type
+            weight_from, weight_to, age_from, age_to, type, split
         ):
     connection = sqlite3.connect(database_path)
     cursor = connection.cursor()
 
     message = f"""
         INSERT INTO Categories (
-            Name, Gender, BeltFrom, BeltTo, WeightFrom, WeightTo, AgeFrom, AgeTo, Type, DoYangID
+            Name, Gender, BeltFrom, BeltTo, WeightFrom, WeightTo, AgeFrom, AgeTo, Type, DoYangID, Split
         ) VALUES (
-            '{name}', '{gender}', {belt_from}, {belt_to}, {weight_from}, {weight_to}, {age_from}, {age_to}, '{type}', 0
+            '{name}', '{gender}', {belt_from}, {belt_to}, {weight_from}, {weight_to}, {age_from}, {age_to}, '{type}', 0, {split}
         )
     """
     cursor.execute(message)
@@ -1162,9 +1163,7 @@ def split_on_four():
         FROM 
             Categories 
         WHERE
-            AgeFrom >= 5
-        AND
-            AgeTo <= 6
+            Split = 1
     """).fetchall()
 
     connection.commit()
@@ -1226,7 +1225,6 @@ def change_category_for_competitor(competitor_id, new_category_id):
 def change_category_to_competitor(competitors_ids, category_id):
     connection = sqlite3.connect(database_path)
     cursor = connection.cursor()
-    print(category_id)
     type = cursor.execute(f"""
         SELECT Type FROM Categories WHERE CategoryID = {category_id}
     """).fetchall()[0][0]

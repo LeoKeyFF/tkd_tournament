@@ -940,7 +940,6 @@ def change_category_to_competitor():
     data = request.get_json()
     category_id = data.get('category_id')
     competitors_ids = data.get('competitors')
-    print(competitors_ids)
     database.change_category_to_competitor(competitors_ids, category_id)
     return jsonify(success=True)
  

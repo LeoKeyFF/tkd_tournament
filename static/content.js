@@ -128,7 +128,7 @@ function competitorsContent(ids, names, clubs, categories, categories_list){
     $('#competitors_list').empty();
     for (let i = 0; i < ids.length; i++){
         if (categories[i] == current_category){
-            const competitorDiv = $('<button>', {
+            const competitorDiv = $('<div>', {
                 class: 'button-secondary competitor-div',
                 text: names[i] + ' | ' + '(' + clubs[i] + ')'
             });
@@ -418,10 +418,34 @@ function allCategories(categories){
         category_search = $("#search_category").val() ?? '';
         console.log(category_search)
         if (category.name.toLowerCase().includes(category_search.toLowerCase())){
-            const categoryButton = $('<button>', {
-                class: 'button-primary category-button',
-                text: category.name
+            // const categoryButton = $('<button>', {
+            //     class: 'button-primary category-button',
+            //     text: category.name
+            // });
+
+            const categoryButton = $('<table>', {
+                class: 'button-primary category-button table-row'
             });
+
+            const tr = $('<tr>', {
+            });
+            const td1 = $('<td>', {
+                colspan: 5,
+                class: 'table-row-name',
+                style: 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
+            });
+            const td2 = $('<td>', {
+                class: 'table-row-amount'
+            });
+
+            td1.append(category.name)
+            tr.append(td1)
+            td2.append(category.competitor_amount)
+            tr.append(td2)
+            categoryButton.append(tr)
+
+
+
             if (category.doyang == 0){
                 categoryButton.addClass('button-primary')
                 categoryButton.addClass('primary-clickable')

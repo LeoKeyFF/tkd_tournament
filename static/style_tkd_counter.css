@@ -43,8 +43,11 @@ body{
     background: linear-gradient(rgb(0, 0, 200), rgb(0, 0, 185))
 }
 .cancel-score{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
     padding: 0px;
-    background: rgb(0, 126, 143) ;
+    background: rgb(0, 126, 143);
     text-align: center;
     height: 100%;
     width: 100%;

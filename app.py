@@ -8,7 +8,7 @@ import json
 import os
 from functools import wraps
 
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 
 import category_py
 import database
@@ -18,7 +18,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 import get_data_judges_logic
 
-load_dotenv()
+# load_dotenv()
 
 from flask_socketio import SocketIO, close_room, join_room
 

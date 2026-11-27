@@ -16,6 +16,7 @@ let caution2 = 0
 let warning1 = 0
 let warning2 = 0
 
+let memory_fouls = []
 class Match {
     constructor(category, round, competitor1id, competitor1name, competitor2id, competitor2name, winner, matchId, row){
         this.category = category;
@@ -560,6 +561,7 @@ function judgesContentShowScores(ids, logins, scores1, scores2, winners, scores1
                 id: 'caution1'
             })
         ).on('click', function() {
+            memory_fouls.push('caution1')
             set_foul(1, 0, 0, 0)
         });
         const td2_caution = $('<td>', {
@@ -572,6 +574,7 @@ function judgesContentShowScores(ids, logins, scores1, scores2, winners, scores1
                 id: 'caution2'
             })
         ).on('click', function() {
+            memory_fouls.push('caution2')
             set_foul(0, 1, 0, 0)
         });
         tr_cautions.append(td1_caution)
@@ -589,6 +592,7 @@ function judgesContentShowScores(ids, logins, scores1, scores2, winners, scores1
                 id: 'warning1'
             })
         ).on('click', function() {
+            memory_fouls.push('warning1')
             set_foul(0, 0, 1, 0)
         });
         const td2_warning = $('<td>', {
@@ -601,12 +605,39 @@ function judgesContentShowScores(ids, logins, scores1, scores2, winners, scores1
                 id: 'warning2'
             })
         ).on('click', function() {
+            memory_fouls.push('warning2')
             set_foul(0, 0, 0, 1)
+        });
+        const tr_cancel = $('<tr>', {
+        });
+        const td_cancel = $('<td>', {
+            colspan: 20
+        }).append(
+            $('<div>',{
+                class: 'cancel-score',
+                style: 'align-items: center;',
+                text: '↩'
+            })
+        ).on('click', function() {
+            if (memory_fouls.length === 0) return
+            
+            if (memory_fouls.at(-1) == 'caution1')
+                set_foul(-1, 0, 0, 0)
+            else if (memory_fouls.at(-1) == 'caution2')
+                set_foul(0, -1, 0, 0)
+            if (memory_fouls.at(-1) == 'warning1')
+                set_foul(0, 0, -1, 0)
+            else if (memory_fouls.at(-1) == 'warning2')
+                set_foul(0, 0, 0, -1)
+
+            memory_fouls.pop()
         });
         tr_warnings.append(td1_warning)
         tr_warnings.append(td2_warning)
+        tr_cancel.append(td_cancel)
         tbody.append(tr_cautions)
         tbody.append(tr_warnings)
+        tbody.append(tr_cancel)
     }
 }
 

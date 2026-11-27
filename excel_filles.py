@@ -110,7 +110,6 @@ def read_cometitors():
     database.split_on_four()
 
 def read_categories():
-    print(DATA_DIR)
     datatype = {
         'name': str,
         'gender': str,
@@ -143,9 +142,7 @@ def read_categories():
         engine='openpyxl',
         dtype=datatype
     )
-    print(df_v)
     df = pd.concat([df_m, df_t, df_v, df_k], ignore_index=True)
-    print(df)
     for index, row in df.iterrows():
         name = row['name']
         gender = 'w' if 'female' in row['gender'] else 'm'
@@ -158,7 +155,6 @@ def read_categories():
         type = row['type']
         split = 0 if "-" in row['split'] else 1
 
-        print('st adding')
         database.add_category(
             name, gender, belt_from, belt_to,
             weight_from, weight_to, age_from, age_to, type, split

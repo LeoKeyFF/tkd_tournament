@@ -344,7 +344,7 @@ function matchFullScreen(){
 }
 
 
-function judgesContentPublic(ids, scores1, scores2, winners){
+function judgesContentPublic(ids, scores1, scores2, winners, cautions1, cautions2, warnings1, warnings2){
     const table = $("#table_show_match_public")
     const tbody = table.find("tbody");
     tbody.empty()
@@ -403,6 +403,59 @@ function judgesContentPublic(ids, scores1, scores2, winners){
         tr.append(td1)
 
         tbody.append(tr)
+    }
+    if (type_match == 'sparring'){
+        const tr_cautions = $('<tr>', {
+        })
+        const td1_caution = $('<td>', {
+            colspan: 6
+        }).append(
+            $('<div>',{
+                class: 'score red',
+                style: 'align-items: center;',
+                text: 'Чуй ' + String(cautions1[0]),
+                id: 'caution1'
+            })
+        );
+        const td2_caution = $('<td>', {
+            colspan: 6
+        }).append(
+            $('<div>',{
+                class: 'score red',
+                style: 'align-items: center;',
+                text: 'Чуй ' + String(cautions2[0]),
+                id: 'caution2'
+            })
+        );
+        tr_cautions.append(td2_caution)//it is reversed for viewers because the screen is turned to the public 
+        tr_cautions.append(td1_caution)
+
+        const tr_warnings = $('<tr>', {
+        })
+        const td1_warning = $('<td>', {
+            colspan: 6
+        }).append(
+            $('<div>',{
+                class: 'score red',
+                style: 'align-items: center;',
+                text: 'Гамджун ' + String(warnings1[0]),
+                id: 'warning1'
+            })
+        );
+        const td2_warning = $('<td>', {
+            colspan: 6
+        }).append(
+            $('<div>',{
+                class: 'score red',
+                style: 'align-items: center;',
+                text: 'Гамджун ' + String(warnings2[0]),
+                id: 'warning2'
+            })
+        );
+        tr_warnings.append(td2_warning) //it is reversed for viewers because the screen is turned to the public 
+        tr_warnings.append(td1_warning)
+        tbody.append(tr_cautions)
+        tbody.append(tr_warnings)
     }
     const tr_all = $('<tr>', {
     })
@@ -589,8 +642,8 @@ function set_foul(c1, c2, w1, w2){
                     $("#warning1").text('Гамджун ' + String(warning1))
                     $("#warning2").text('Гамджун ' + String(warning2))
 
-                    console.log('Update in next step...')
                     updateJudges();
+                    updateCautionsToAll()
                 },
                 error: function () {
                     console.error('Error fetching data.');
@@ -603,4 +656,8 @@ function set_foul(c1, c2, w1, w2){
         complete: function (jqXHR, textStatus) {
         }
     }); 
+}
+
+function updateCautionsToAll(){
+    socket.emit("update_data_judges");
 }

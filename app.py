@@ -131,6 +131,18 @@ def update_scores(data):
         to=f"doyang_{doyang}"
     )
 
+@socketio.on("update_data_judges")
+def update_data_judges():
+    login = get_current_login()
+    doyang = database.get_doyang_of_judge(login)
+
+    socketio.emit(
+        "update_scores_get", 
+        get_data_judges_logic.get_data_judges_logic(doyang),
+        to=f"doyang_{doyang}"
+    )
+
+
 @socketio.on("close_doyang")
 def close_doyang(data):
     try:

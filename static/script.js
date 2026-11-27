@@ -219,7 +219,9 @@ function updateJudges(){
             countWinnerOfAllPlays(data.scores1, data.scores2, data.scores1main, data.scores2main)
 
             if (currentPath === '/show_match'){
-                judgesContentPublic(data.ids, data.scores1, data.scores2, data.winners)
+                judgesContentPublic(data.ids, data.scores1, data.scores2, data.winners, 
+                    data.cautions1, data.cautions2, data.warnings1, data.warnings2
+                )
             }
         },
         error: function () {

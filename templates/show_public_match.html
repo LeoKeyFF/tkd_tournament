@@ -32,7 +32,8 @@
                 getPlayingMatch(current_doyang, function(){
                     socket.on("update_scores_get", function(data) {
                         countWinner(data.winners);
-                        judgesContentPublic(data.ids, data.scores1, data.scores2, data.winners);
+                        judgesContentPublic(data.ids, data.scores1, data.scores2, data.winners, 
+                        data.cautions1, data.cautions2, data.warnings1, data.warnings2);
                     });
                 });
                 updateJudges();
